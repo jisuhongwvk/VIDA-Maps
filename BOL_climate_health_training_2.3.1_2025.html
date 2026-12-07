@@ -669,7 +669,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
  --bg:#fefdf5;--soft:#f6f2e6;--ink2:#4a4344;--mute:#7a7374;--hair:#e2dcdb;--tm:#7a7374;--line:#e2dcdb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--black);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--black);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
 .in{max-width:1280px;margin:0 auto;padding:0 32px}
 h1,h2,h3{color:var(--brown)}
 /* nav */
@@ -759,7 +759,7 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
 .ttot{border-bottom:none}
 #ctip{position:fixed;pointer-events:none;background:#231f20;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:6px;display:none;z-index:9999;max-width:360px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;color:var(--mute);font-weight:600;font-size:13.5px;border-bottom:2px solid var(--brown);padding:0 8px 10px}
+th{text-align:left;color:var(--black);font-weight:700;font-size:15px;white-space:nowrap;border-bottom:2px solid var(--brown);padding:0 8px 10px}
 td{padding:12px 8px;border-bottom:1px solid var(--hair)}
 tr.cl{cursor:pointer}tr.cl:hover td{background:rgba(255,255,255,.6)}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -793,14 +793,14 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
  <div class="sheet">
   <div class="left">
-   <div class="frame"><div class="map" id="mBol"></div><div class="ftitle">Bolivia</div><div class="north">N<svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 0 L12 16 L6 12 L0 16 Z" fill="#222"/></svg></div></div>
+   <div class="frame"><div class="map" id="mBol"></div><div class="ftitle">볼리비아</div><div class="north">N<svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 0 L12 16 L6 12 L0 16 Z" fill="#222"/></svg></div></div>
    <div class="row">
-    <div class="frame"><div class="map" id="mBeni"></div><div class="ftitle">Department of Beni</div></div>
-    <div class="frame"><div class="map" id="mMuni"></div><div class="ftitle" id="tMuni">Municipalities</div></div>
+    <div class="frame"><div class="map" id="mBeni"></div><div class="ftitle">Beni 주</div></div>
+    <div class="frame"><div class="map" id="mMuni"></div><div class="ftitle" id="tMuni">Riberalta · Guayaramerín 시</div></div>
    </div>
   </div>
   <div class="right">
-   <div class="frame"><div class="map" id="mCity"></div><div class="ftitle big" id="tCity">City of <span class="cn" data-c="rib">Riberalta</span> / <span class="cn" data-c="gua">Guayaramerín</span></div>
+   <div class="frame"><div class="map" id="mCity"></div><div class="ftitle big" id="tCity"><span class="cn" data-c="rib">Riberalta</span> / <span class="cn" data-c="gua">Guayaramerín</span> 시</div>
     <div class="north" style="top:14px;left:56px">N<svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 0 L12 16 L6 12 L0 16 Z" fill="#222"/></svg></div>
     <div class="legend" id="legend"></div></div>
   </div>
@@ -927,7 +927,7 @@ fitBol();resetCtl(mBol,fitBol);L.control.zoom({position:"bottomright"}).addTo(mB
 FAC.filter(f=>f.city==="nat").forEach(f=>{
  L.marker(f.ll,{icon:L.divIcon({className:"",iconSize:[16,16],iconAnchor:[8,8],html:`<div style="position:relative">${cross(TYPES[f.t].c,16)}<div class="ilab" style="position:absolute;${f.t==="ms"?"right:20px":"left:20px"};top:0">${f.t==="ms"?"MS&amp;D":"SEDES Beni"}</div></div>`})}).addTo(mBol).bindPopup(popup(f));
 });
-L.marker([-11.35,-64.75],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="ilab it" style="position:absolute;left:4px;top:-8px;color:#1e3fd0">← Vaca Díez Province</div>`}),interactive:false}).addTo(mBol);
+L.marker([-11.35,-64.75],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="ilab it" style="position:absolute;left:4px;top:-8px;color:#1e3fd0">← Vaca Díez 주(州)</div>`}),interactive:false}).addTo(mBol);
 
 // Beni: 주(州)별 경계 + 두 시
 const fitBeni=()=>mBeni.fitBounds(lyr.beni.getBounds(),{paddingTopLeft:[10,40],paddingBottomRight:[36,10]});
@@ -950,8 +950,8 @@ lyr.muni=L.geoJSON({type:"FeatureCollection",features:BND.muni.map(x=>G(x.g,{n:x
   l.on("click",()=>show(MUNI_CITY[f.properties.n]));}}).addTo(mMuni);
 fitMuni();resetCtl(mMuni,fitMuni);L.control.zoom({position:"bottomright"}).addTo(mMuni);
 Object.entries(CITY).forEach(([k,C])=>{const cc=L.latLngBounds(C.view).getCenter();
- L.circleMarker(cc,{radius:5,color:"#fff",weight:1.5,fillColor:"#27357a",fillOpacity:1}).addTo(mMuni).bindTooltip(`City of ${C.name} · 클릭하면 시 지도로 전환`,{direction:"top"}).on("click",()=>show(k));
- L.marker(cc,{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="ilab it" style="position:absolute;right:9px;top:${k==="rib"?-7:-22}px;color:#1e3fd0">City of ${C.name}</div>`}),interactive:false}).addTo(mMuni);});
+ L.circleMarker(cc,{radius:5,color:"#fff",weight:1.5,fillColor:"#27357a",fillOpacity:1}).addTo(mMuni).bindTooltip(`${C.name} 시가지 · 클릭하면 시 지도로 전환`,{direction:"top"}).on("click",()=>show(k));
+ L.marker(cc,{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="ilab it" style="position:absolute;right:9px;top:${k==="rib"?-7:-22}px;color:#1e3fd0">${C.name} 시가지</div>`}),interactive:false}).addTo(mMuni);});
 function refreshInsets(){lyr.bolMuni.eachLayer(l=>l.setStyle(muniStyle(l.feature.properties.n)));lyr.beniMuni.eachLayer(l=>l.setStyle(muniStyle(l.feature.properties.n)));lyr.muni.eachLayer(l=>l.setStyle(muniGray(l.feature.properties.n)));}
 
 // ---- 기관 유형별 차트 (두 도시 전체) ----
