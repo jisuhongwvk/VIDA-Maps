@@ -669,7 +669,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
  --bg:#fefdf5;--soft:#f6f2e6;--ink2:#4a4344;--mute:#7a7374;--hair:#e2dcdb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--black);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--black);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
 .in{max-width:1180px;margin:0 auto;padding:0 32px}
 h1,h2,h3{color:var(--brown)}
 .gnav{background:var(--bg);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--hair)}
@@ -742,9 +742,10 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
 .axis{display:grid;grid-template-columns:200px 1fr 80px;gap:16px;font-size:12px;color:var(--mute);margin-top:8px}
 .axis div:nth-child(2){position:relative;height:14px}.axis span{position:absolute;transform:translateX(-50%)}
 .ctab{width:100%;border-collapse:collapse;font-size:15px}
-.ctab th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:2px solid var(--brown);padding:0 8px 10px}
+.ctab th{text-align:left;color:var(--black);font-weight:700;font-size:15px;white-space:nowrap;border-bottom:2px solid var(--brown);padding:0 8px 10px}
 .ctab td{padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
 .ctab td.r,.ctab th.r{text-align:right}
+.ctab td:first-child{white-space:nowrap}
 .ctab .sw{display:inline-block;width:14px;height:14px;border:1px solid rgba(0,0,0,.25);vertical-align:-2px;margin-right:8px;border-radius:3px}
 .ctab .zero{color:#b9b0ae}
 .city2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -779,8 +780,8 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
  <div class="sec-h"><h2>보건소 관할구역별 API</h2><p class="sub">관할구역을 누르면 API 값과 등급이 나옵니다. 빗금 구역은 사업 관할구역이 아닌 지역입니다.</p></div>
  <div class="tabs" id="tabs"><button data-c="rib" class="on">Riberalta</button><button data-c="gua">Guayaramerín</button></div>
  <figure class="fig3">
-  <figcaption id="cap">Malaria by Annual Parasite Index (API), VIDA Project Area, Riberalta, 2025</figcaption>
-  <div class="pane"><div class="ptitle" id="ptitle">City of Riberalta</div><div id="map"></div>
+  <figcaption id="cap">2025 Riberalta 사업 보건소 관할구역별 말라리아 API</figcaption>
+  <div class="pane"><div class="ptitle" id="ptitle">Riberalta 시</div><div id="map"></div>
    <div class="north">N<svg width="14" height="20" viewBox="0 0 12 16"><path d="M6 0 L12 16 L6 12 L0 16 Z" fill="#222"/></svg></div>
    <div class="key" id="key"></div>
    <div class="warn">빨간색 계열 보건소 중 지역 거점(의뢰) 보건소는 다른 지역에서 의뢰된 환자와 검체가 함께 집계돼, API가 실제 지역 말라리아 부담보다 높게 나타날 수 있습니다.</div>
@@ -859,8 +860,8 @@ document.getElementById("key").innerHTML=`<h5>API</h5><div><span class="sw h"></
 const VIEW={rib:[[-11.072,-66.088],[-10.985,-66.012]],gua:[[-10.848,-65.372],[-10.798,-65.340]]};
 let cur="rib";
 function show(c){cur=c;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
- document.getElementById("ptitle").textContent="City of "+NAME[c];
- document.getElementById("cap").textContent=`Malaria by Annual Parasite Index (API), VIDA Project Area, ${NAME[c]}, 2025`;
+ document.getElementById("ptitle").textContent=NAME[c]+" 시";
+ document.getElementById("cap").textContent=`2025 ${NAME[c]} 사업 보건소 관할구역별 말라리아 API`;
  map.fitBounds(VIEW[c],{paddingTopLeft:[20,60],paddingBottomRight:[20,20]});}
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.c)));
 function focusHC(h){const c=CITYOF[h];show(c);const b=h==="La Esperanza"?L.latLngBounds(PG.DIS[h].filter(r=>r[0][0]>-11.07).flat()):hcBounds[h];
