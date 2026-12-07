@@ -668,7 +668,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 :root{/* VIDA BI */--brown:#624746;--sky:#40c0ce;--orange:#f25c19;--green:#66c430;--yellow:#fcd328;--black:#231f20;--gold:#90713f;--silver:#909597;--ink:#231f20;--ink2:#4a4344;--mute:#7a7374;--hair:#e2dcdb;--soft:#f6f2e6;--bg:#fefdf5;--wv:#f25c19;--wvd:#c9480f;--hc:#5b4a8b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit}
 /* global nav */
 .gnav{background:var(--bg);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--hair)}
@@ -773,7 +773,7 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
 .axis div:nth-child(2){display:flex;justify-content:space-between}
 .cov{margin-top:56px}
 .ctab{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
-.ctab th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:0 0 10px;border-bottom:2px solid var(--brown)}
+.ctab th{text-align:left;color:var(--black);font-weight:700;font-size:15px;white-space:nowrap;padding:0 0 10px;border-bottom:2px solid var(--brown)}
 .ctab td{padding:14px 0;border-bottom:1px solid var(--hair)}
 .ctab td.r,.ctab th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ctab .muted{color:var(--mute)}
@@ -804,9 +804,9 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
  </div>
  <div class="tabs" id="tabs"></div>
  <figure class="fig3">
-  <figcaption>2026 Riberalta House Renovation Location</figcaption>
+  <figcaption>2026 Riberalta 주택개보수 가구 위치</figcaption>
   <div class="panes">
-   <div class="pane main"><div class="ptitle">City of Riberalta</div><div id="map" class="m"></div>
+   <div class="pane main"><div class="ptitle">Riberalta 시</div><div id="map" class="m"></div>
     <div class="key"><h5>범례</h5>
      <div><span class="sw"></span>사업 보건소 관할구역</div>
      <div><span class="sw np"></span>비사업 지역</div>
@@ -916,7 +916,7 @@ function view(b){document.querySelectorAll("#tabs button").forEach(x=>x.classLis
  if(b==="all")map.fitBounds(all.getBounds(),{padding:[60,60]});
  else if(b==="city")map.fitBounds(city.getBounds(),{paddingTopLeft:[30,60],paddingBottomRight:[30,30]});
  else map.fitBounds(groups[b].getBounds(),{padding:[110,110],maxZoom:17});}
-document.getElementById("tabs").innerHTML=[["city","City of Riberalta"],["all","전체 선정 가구"],...ORDERB.map(b=>[b,b])].map(([k,t])=>`<button data-b="${k}">${t}</button>`).join("");
+document.getElementById("tabs").innerHTML=[["city","Riberalta 시가지"],["all","전체 선정 가구"],...ORDERB.map(b=>[b,b])].map(([k,t])=>`<button data-b="${k}">${t}</button>`).join("");
 document.querySelectorAll("#tabs button").forEach(x=>x.addEventListener("click",()=>view(x.dataset.b)));
 document.querySelectorAll(".brow").forEach(x=>x.addEventListener("click",()=>{view(x.dataset.b);document.querySelector(".fig3").scrollIntoView({behavior:"smooth",block:"center"});}));
 view("city");zlab();
