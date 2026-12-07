@@ -669,7 +669,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
  --bg:#fefdf5;--soft:#f6f2e6;--ink2:#4a4344;--mute:#7a7374;--hair:#e2dcdb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--black);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--black);font-family:"Inter","Noto Sans KR",sans-serif;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
 .in{max-width:1180px;margin:0 auto;padding:0 32px}
 h1,h2,h3{color:var(--brown)}
 /* nav */
@@ -764,7 +764,7 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
 .note{font-size:15px;color:var(--ink2);margin:16px 0 0;line-height:1.65;word-break:keep-all}
 .note b{color:var(--brown)}
 .hrow{display:grid;grid-template-columns:200px 1fr 70px 90px 90px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px}
-.hrow.h{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--brown);padding-top:0}
+.hrow.h{font-size:15px;color:var(--black);font-weight:700;white-space:nowrap;border-bottom:2px solid var(--brown);padding-top:0}
 .hrow .nm{font-weight:600}.hrow .nm small{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-top:2px}
 .hrow .r{text-align:right;font-variant-numeric:tabular-nums}
 .hrow .zero{color:var(--silver)}
@@ -787,7 +787,7 @@ h3{font-size:24px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
 .catleg i{width:12px;height:12px;border-radius:3px;margin-top:5px;flex:none}
 .catleg small{display:block;color:var(--mute);font-size:13px}
 table.full{width:100%;border-collapse:collapse;font-size:15px;background:transparent}
-table.full th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:2px solid var(--brown);padding:0 8px 10px}
+table.full th{text-align:left;color:var(--black);font-weight:700;font-size:15px;white-space:nowrap;border-bottom:2px solid var(--brown);padding:0 8px 10px}
 table.full td{padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
 table.full td.r,table.full th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.full tr{cursor:pointer}table.full tr:hover td{background:rgba(255,255,255,.6)}
@@ -813,7 +813,7 @@ table.full tr{cursor:pointer}table.full tr:hover td{background:rgba(255,255,255,
  <div class="sec-h"><h2>이동진료 경로</h2><p class="sub">보건소와 방문한 커뮤니티를 직선으로 이었습니다. 커뮤니티를 누르면 방문 정보가 나옵니다. 거리는 직선거리라 실제 도로·하천 이동거리는 이보다 깁니다.</p></div>
  <div class="tabs" id="tabs"></div>
  <figure class="fig3">
-  <figcaption>2025 Bolivia Mobile Clinic Routes</figcaption>
+  <figcaption>2025 볼리비아 이동진료 경로</figcaption>
   <div class="pane"><div class="ptitle" id="ptitle">Riberalta · Guayaramerín</div><div id="map"></div>
    <div class="key"><h5>범례</h5>
     <div><span class="sw"></span>사업 보건소 관할구역</div>
@@ -938,8 +938,8 @@ FAC.forEach(f=>{
   .bindPopup(`<div class="pp"><h4>${f.n} 보건소</h4><div class="s">${f.p?"사업 보건소":"비사업 보건소"} · ${f.z==="rib"?"Riberalta":"Guayaramerín"}</div>${n?`2025년 이동진료 <b>${n}회</b>`:"2025년 이동진료 실적 없음"}</div>`).addTo(map);
 });
 const VIEW={all:{t:"Riberalta · Guayaramerín",b:()=>routeLayer.getBounds()},
- rib:{t:"City of Riberalta",b:()=>L.latLngBounds([[-11.07,-66.09],[-10.985,-66.012]])},
- gua:{t:"City of Guayaramerín",b:()=>L.latLngBounds([[-10.848,-65.372],[-10.803,-65.338]])},
+ rib:{t:"Riberalta 시",b:()=>L.latLngBounds([[-11.07,-66.09],[-10.985,-66.012]])},
+ gua:{t:"Guayaramerín 시",b:()=>L.latLngBounds([[-10.848,-65.372],[-10.803,-65.338]])},
  pc:{t:"Puerto Carrero (원격지)",b:()=>L.latLngBounds([[-11.075,-65.372],[-10.80,-65.32]])}};
 function view(v,b){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
  document.getElementById("ptitle").textContent=VIEW[v].t;map.fitBounds(b||VIEW[v].b(),{paddingTopLeft:[30,70],paddingBottomRight:[30,30]});}
@@ -948,7 +948,7 @@ document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",
 map.on("zoomend",()=>document.getElementById("map").classList.toggle("lowzoom",map.getZoom()<12));
 view("rib");
 function focusRoute(cid){const r=ROUTES.find(x=>x.cid===cid);const pts=[r.fl,r.cl];if(r.nf!==r.f)pts.push(facById[r.nf].ll);
- document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));document.getElementById("ptitle").textContent=r.z==="rib"?"City of Riberalta":(r.cid==="BOL_COM_051"?"Puerto Carrero (원격지)":"City of Guayaramerín");
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));document.getElementById("ptitle").textContent=r.z==="rib"?"Riberalta 시":(r.cid==="BOL_COM_051"?"Puerto Carrero (원격지)":"Guayaramerín 시");
  map.fitBounds(L.latLngBounds(pts),{padding:[90,90],maxZoom:16});rmark[cid].openPopup();document.querySelector(".fig3").scrollIntoView({behavior:"smooth",block:"center"});}
 
 // ---- 더 가까운 보건소 카드 ----
